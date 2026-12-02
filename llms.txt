@@ -8,6 +8,5 @@
 
 ## Firma
 - [O firmie](https://techbet.lublin.pl/o-firmie/): sposób pracy i dane rejestrowe (KRS 0000770226, NIP 946-268-63-67).
-- [Opinie](https://techbet.lublin.pl/opinie/): opinie inwestorów i ocena w Google.
 - [Kariera](https://techbet.lublin.pl/kariera/): aktualne ogłoszenia o pracę.
 - [Kontakt](https://techbet.lublin.pl/kontakt/): biuro tel. 573 132 369, biuro@techbet.lublin.pl; formularz zapytania z możliwością dołączenia projektu; mapa z wizytówką Google.

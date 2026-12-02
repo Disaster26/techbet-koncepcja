@@ -84,8 +84,13 @@ def logo_svg(extra=''):
             '<text x="350" y="358" font-family="Archivo,sans-serif" font-size="196" font-weight="400" textLength="745" lengthAdjust="spacingAndGlyphs">'
             '<tspan fill="#9c9b9b">TECH</tspan><tspan fill="#fff">BET</tspan></text></svg>')
 
+# Opinie wyłączone na prośbę klienta (02.12) do czasu zebrania opinii; True przywraca zakładkę i sekcje
+OPINIE = False
+
 MENU = [('', 'Strona główna'), ('inwestycje/', 'Inwestycje'), ('domy/', 'Domy'), ('o-firmie/', 'O firmie'),
         ('opinie/', 'Opinie'), ('kariera/', 'Kariera'), ('kontakt/', 'Kontakt')]
+if not OPINIE:
+    MENU = [m for m in MENU if m[0] != 'opinie/']
 
 def naglowek(P, akt):
     li = ''
@@ -115,7 +120,7 @@ def stopka(P):
       <a class="logo" href="{P or './'}" aria-label="TECHBET - strona główna">{logo_svg()}</a>
       <p>Firma budowlana z Lublina. Konstrukcje żelbetowe, inwestycje budowlane i domy do stanu deweloperskiego.</p>
     </div>
-    <div><h3>Strona</h3><ul><li><a href="{P}inwestycje/">Inwestycje</a></li><li><a href="{P}domy/">Domy</a></li><li><a href="{P}o-firmie/">O firmie</a></li><li><a href="{P}opinie/">Opinie</a></li><li><a href="{P}kariera/">Kariera</a></li><li><a href="{P}kontakt/">Kontakt</a></li></ul></div>
+    <div><h3>Strona</h3><ul><li><a href="{P}inwestycje/">Inwestycje</a></li><li><a href="{P}domy/">Domy</a></li><li><a href="{P}o-firmie/">O firmie</a></li>{f'<li><a href="{P}opinie/">Opinie</a></li>' if OPINIE else ''}<li><a href="{P}kariera/">Kariera</a></li><li><a href="{P}kontakt/">Kontakt</a></li></ul></div>
     <div><h3>Biuro</h3><ul><li><a href="{TEL_H}">{TEL}</a></li><li><a href="mailto:{MAIL}">{MAIL}</a></li></ul></div>
     <div><h3>Adres</h3><p>ul. Mełgiewska 30F<br>20-234 Lublin</p><p style="margin-top:8px"><a href="{GMAPS_LINK}" rel="noopener">Wizytówka w Google Maps</a></p></div>
     <div class="spod"><span>© <span id="rok">{ROK}</span> TECHBET sp. z o.o. <a href="{P}polityka-prywatnosci/">Polityka prywatności</a>. Zdjęcia poglądowe: Unsplash.</span>{BADGE}</div>
@@ -238,6 +243,19 @@ def loga_dev():
     return f'''<ul class="loga">{li}</ul>
     <p class="uwaga">Miejsce na logotypy deweloperów, dla których TECHBET budował - uzupełnimy po otrzymaniu listy i plików logo.</p>'''
 
+def opinie_sekcja(P, h2, lead):
+    if not OPINIE:
+        return ''
+    return f'''<section class="sek m">
+  <div class="wrap">
+    <div class="glowa">
+      <div><span class="belka"></span><h2>{h2}</h2></div>
+      <p>{lead}</p>
+    </div>
+    {opinie_blok(P)}
+  </div>
+</section>'''
+
 def opinie_blok(P, pelny=False):
     dop = ('<p class="dop">Szczególnie zależy nam na opiniach inwestorów prywatnych, dla których budowaliśmy domy. '
            'Kolejne opinie klientów dodamy w tym miejscu.</p>')
@@ -311,15 +329,7 @@ glowna = f'''<section class="hero">
   </div>
 </section>
 
-<section class="sek m">
-  <div class="wrap">
-    <div class="glowa">
-      <div><span class="belka"></span><h2>Opinie</h2></div>
-      <p>Co mówią o nas inwestorzy.</p>
-    </div>
-    {opinie_blok(P)}
-  </div>
-</section>
+{opinie_sekcja(P, 'Opinie', 'Co mówią o nas inwestorzy.')}
 
 <section class="sek t2 cta">
   <div class="wrap">
@@ -455,15 +465,7 @@ domy = f'''<section class="ph m">
   </div>
 </section>
 
-<section class="sek m">
-  <div class="wrap">
-    <div class="glowa">
-      <div><span class="belka"></span><h2>Opinie inwestorów</h2></div>
-      <p>Przy budowie domu najważniejsze jest zaufanie - dlatego pokazujemy, co mówią o nas inwestorzy.</p>
-    </div>
-    {opinie_blok(P)}
-  </div>
-</section>
+{opinie_sekcja(P, 'Opinie inwestorów', 'Przy budowie domu najważniejsze jest zaufanie - dlatego pokazujemy, co mówią o nas inwestorzy.')}
 
 <section class="sek t2 m">
   <div class="wrap">
@@ -490,7 +492,7 @@ domy = f'''<section class="ph m">
 </section>'''
 
 strona('domy/', 'Domy do stanu deweloperskiego Lublin - TECHBET',
-       'Budowa domów do stanu deweloperskiego w Lublinie i okolicy: zakres prac, etapy budowy, realizacje i opinie. Prześlij projekt domu do wyceny.',
+       'Budowa domów do stanu deweloperskiego w Lublinie i okolicy: zakres prac, etapy budowy' + (', realizacje i opinie' if OPINIE else ' i realizacje') + '. Prześlij projekt domu do wyceny.',
        'domy/', domy,
        [okruszki_ld('domy/', 'Domy'),
         {'@type': 'Service', 'name': 'Budowa domów do stanu deweloperskiego', 'serviceType': 'Budowa domów jednorodzinnych', 'areaServed': 'Lublin', 'provider': {'@id': DOM_URL + '#firma'}, 'url': DOM_URL + 'domy/'},
@@ -586,7 +588,8 @@ opinie = f'''<section class="pn">
   </div>
 </section>'''
 
-strona('opinie/', 'Opinie o firmie budowlanej TECHBET Lublin',
+if OPINIE:
+  strona('opinie/', 'Opinie o firmie budowlanej TECHBET Lublin',
        'Opinie inwestorów o firmie budowlanej TECHBET z Lublina: inwestycje budowlane i domy do stanu deweloperskiego. Ocena w Google i opinie klientów.',
        'opinie/', opinie,
        [okruszki_ld('opinie/', 'Opinie'), {'@type': 'WebPage', 'url': DOM_URL + 'opinie/', 'name': 'Opinie o TECHBET', 'about': {'@id': DOM_URL + '#firma'}}, dict(FIRMA)])
@@ -707,7 +710,7 @@ strona('polityka-prywatnosci/', 'Polityka prywatności - TECHBET Lublin',
        [okruszki_ld('polityka-prywatnosci/', 'Polityka prywatności'), {'@type': 'WebPage', 'url': DOM_URL + 'polityka-prywatnosci/', 'name': 'Polityka prywatności'}, dict(FIRMA)])
 
 # ================= sitemap, llms =================
-adresy = ['', 'inwestycje/', 'domy/', 'o-firmie/', 'opinie/', 'kariera/', 'kontakt/', 'polityka-prywatnosci/']
+adresy = ['', 'inwestycje/', 'domy/', 'o-firmie/'] + (['opinie/'] if OPINIE else []) + ['kariera/', 'kontakt/', 'polityka-prywatnosci/']
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for a in adresy:
     sm += f'  <url><loc>{DOM_URL}{a}</loc></url>\n'
@@ -723,8 +726,7 @@ open('llms.txt', 'w', encoding='utf8', newline='\n').write(f'''# TECHBET sp. z o
 
 ## Firma
 - [O firmie]({DOM_URL}o-firmie/): sposób pracy i dane rejestrowe (KRS 0000770226, NIP 946-268-63-67).
-- [Opinie]({DOM_URL}opinie/): opinie inwestorów i ocena w Google.
-- [Kariera]({DOM_URL}kariera/): aktualne ogłoszenia o pracę.
+{f'- [Opinie]({DOM_URL}opinie/): opinie inwestorów i ocena w Google.' + chr(10) if OPINIE else ''}- [Kariera]({DOM_URL}kariera/): aktualne ogłoszenia o pracę.
 - [Kontakt]({DOM_URL}kontakt/): biuro tel. {TEL}, {MAIL}; formularz zapytania z możliwością dołączenia projektu; mapa z wizytówką Google.
 ''')
 print('sitemap, llms ok')
