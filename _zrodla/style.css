@@ -225,6 +225,7 @@ form .btn{justify-self:start}
 .okr ol{list-style:none;display:flex;flex-wrap:wrap;gap:8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--szary);margin-bottom:22px}
 .okr li+li::before{content:"/";margin-right:8px;color:#555}
 .okr a{text-decoration:none}
+.ph .okr ol{color:#cfcfcf}
 .okr a:hover{color:#fff}
 
 .wiersze{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,80px)}
