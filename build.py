@@ -29,21 +29,28 @@ INW = {'n1': 'Zbrojenie ścian i słupów', 'n2': 'Szalunki i słupy żelbetowe'
 DOM = {'d1': 'Dom z drewnianą elewacją', 'd2': 'Dom z tarasem i przeszkleniami', 'd3': 'Dom piętrowy',
        'd4': 'Dom w bieli', 'd5': 'Wnętrze domu - salon ze schodami', 'd6': 'Wnętrze domu - strefa dzienna'}
 
+# zdjecia TECHBET (materialy klienta 03.12)
+REAL_FOTO = {'r1a': 'Budowa z drona - strop żelbetowy i żuraw wieżowy', 'r1b': 'Szalunki stropu i podpory', 'r1c': 'Szalunki stropu we wnętrzu budynku',
+             'r2a': 'Szalunki stropu i zbrojenie słupów', 'r2b': 'Słupy żelbetowe i podpory stropu',
+             'r3a': 'Wykop i ściany fundamentowe, pompa do betonu', 'r3b': 'Ściany żelbetowe i prace ziemne',
+             'rd1': 'Dom jednorodzinny w budowie widziany z drona'}
+
+# kolejne realizacje = kolejny wpis na liscie (w WordPressie: nowa realizacja w panelu), siatka miesci dowolnie wiele
 REAL_INW = [
-    ('Budynek mieszkalny wielorodzinny', 'Konstrukcja żelbetowa, stan surowy', ['n6', 'n5']),
-    ('Konstrukcja żelbetowa', 'Zbrojenie, szalunki i betonowanie słupów oraz stropów', ['n2', 'n1']),
-    ('Budynek usługowo-mieszkalny', 'Od fundamentów po stan surowy zamknięty', ['n3', 'n4']),
+    ('Budynek z konstrukcją żelbetową', 'Konstrukcja żelbetowa, szalunki stropów, organizacja budowy', ['r1a', 'r1b', 'r1c']),
+    ('Konstrukcja żelbetowa budynku', 'Słupy, ściany i stropy żelbetowe', ['r2a', 'r2b']),
+    ('Budynek wielorodzinny', 'Prace ziemne, fundamenty i ściany żelbetowe', ['r3a', 'r3b']),
 ]
 REAL_DOM = [
-    ('Dom jednorodzinny z drewnianą elewacją', 'Stan deweloperski', ['d1', 'd5']),
-    ('Dom z tarasem i dużymi przeszkleniami', 'Stan deweloperski', ['d2', 'd6']),
-    ('Dom piętrowy', 'Stan deweloperski', ['d3', 'd4']),
+    ('Dom jednorodzinny', 'Stan surowy zamknięty, w drodze do stanu deweloperskiego', ['rd1']),
+    ('Dom z drewnianą elewacją', 'Stan deweloperski (zdjęcia poglądowe)', ['d1', 'd5']),
+    ('Dom z tarasem i dużymi przeszkleniami', 'Stan deweloperski (zdjęcia poglądowe)', ['d2', 'd6']),
 ]
 # ogloszenia o prace - w WordPressie dodawane w panelu; pusta lista = komunikat o braku ofert
 OFERTY = []
 
 def opis(k):
-    return INW.get(k) or DOM.get(k)
+    return REAL_FOTO.get(k) or INW.get(k) or DOM.get(k)
 
 def foto(P, k, tekst, sizes='(max-width:760px) 92vw, (max-width:1140px) 46vw, 30vw'):
     w, h = rozmiar(f'img/{k}-720.webp')
@@ -317,14 +324,14 @@ glowna = f'''<section class="hero">
       <button role="tab" id="z-dom" class="md" aria-controls="p-dom" aria-selected="false" tabindex="-1">Domy</button>
     </div>
     <div class="panel" id="p-inw" role="tabpanel" aria-labelledby="z-inw">
-      {karty_proste(P, REAL_INW)}
+      {karty_proste(P, REAL_INW[:3])}
       <div class="nawig"><a class="btn btn-o" href="inwestycje/">Wszystkie inwestycje <i class="str"></i></a></div>
     </div>
     <div class="panel m" id="p-dom" role="tabpanel" aria-labelledby="z-dom" hidden>
-      {karty_proste(P, REAL_DOM)}
+      {karty_proste(P, REAL_DOM[:3])}
       <div class="nawig"><a class="btn btn-m" href="domy/">Wszystkie domy <i class="str"></i></a></div>
     </div>
-    <p class="uwaga">Zdjęcia poglądowe - zastąpimy je zdjęciami z realizacji TECHBET, także ujęciami z drona.</p>
+    <p class="uwaga">W zakładce Domy część zdjęć jest jeszcze poglądowa - zastąpimy je zdjęciami domów TECHBET.</p>
   </div>
 </section>
 
@@ -388,7 +395,6 @@ inw = f'''<section class="ph">
       <p>Wybrane inwestycje prowadzone przez TECHBET. Zdjęcia w każdej karcie można przesuwać palcem albo myszą, a po kliknięciu powiększyć.</p>
     </div>
     {karty(P, REAL_INW)}
-    <p class="uwaga">Zdjęcia poglądowe - zostaną zastąpione zdjęciami z realizacji TECHBET, także ujęciami z drona.</p>
   </div>
 </section>
 
@@ -470,7 +476,7 @@ domy = f'''<section class="ph m">
       <p>Domy zbudowane przez TECHBET. Zdjęcia w każdej karcie można przesuwać palcem albo myszą, a po kliknięciu powiększyć.</p>
     </div>
     {karty(P, REAL_DOM)}
-    <p class="uwaga">Zdjęcia poglądowe - zostaną zastąpione zdjęciami domów zbudowanych przez TECHBET, także ujęciami z drona.</p>
+    <p class="uwaga">Zdjęcia oznaczone jako poglądowe zastąpimy zdjęciami domów zbudowanych przez TECHBET.</p>
   </div>
 </section>
 
@@ -527,8 +533,8 @@ ofirmie = f'''<section class="ph">
       <p>Znak TECHBET to litera B z belką nad nią - jak strop nad ścianą. Pod tym samym znakiem prowadzimy dwa rodzaje budów: większe inwestycje i domy jednorodzinne.</p>
     </div>
     <div class="dwie">
-      <a class="droga d-inw" href="{P}inwestycje/"><img class="bw" src="{P}img/n6-720.webp" srcset="{P}img/n6-720.webp 720w, {P}img/n6-1600.webp 1600w" sizes="(max-width:760px) 128vw, 62vw" width="720" height="480" loading="lazy" alt="Budynek wielorodzinny w budowie"><div class="tresc"><h2>Inwestycje</h2><p>Konstrukcje żelbetowe, organizacja budowy, wykonawstwo i dostawy materiałów.</p></div></a>
-      <a class="droga d-dom" href="{P}domy/"><img class="bw" src="{P}img/d2-720.webp" srcset="{P}img/d2-720.webp 720w, {P}img/d2-1600.webp 1600w" sizes="(max-width:760px) 128vw, 62vw" width="720" height="480" loading="lazy" alt="Dom jednorodzinny z tarasem"><div class="tresc"><h2>Domy</h2><p>Domy jednorodzinne do stanu deweloperskiego.</p></div></a>
+      <a class="droga d-inw" href="{P}inwestycje/"><img class="bw" src="{P}img/r1a-720.webp" srcset="{P}img/r1a-720.webp 720w, {P}img/r1a-1600.webp 1600w" sizes="(max-width:760px) 160vw, 62vw" width="720" height="405" loading="lazy" alt="Budowa TECHBET z drona: strop żelbetowy i żuraw wieżowy"><div class="tresc"><h2>Inwestycje</h2><p>Konstrukcje żelbetowe, organizacja budowy, wykonawstwo i dostawy materiałów.</p></div></a>
+      <a class="droga d-dom" href="{P}domy/"><img class="bw" src="{P}img/rd1-720.webp" srcset="{P}img/rd1-720.webp 720w, {P}img/rd1-1600.webp 1600w" sizes="(max-width:760px) 160vw, 62vw" width="720" height="405" loading="lazy" alt="Dom jednorodzinny w budowie TECHBET widziany z drona"><div class="tresc"><h2>Domy</h2><p>Domy jednorodzinne do stanu deweloperskiego.</p></div></a>
     </div>
   </div>
 </section>
