@@ -72,6 +72,15 @@ def karty(P, lista):
 def srcset(P, n, szer=(640, 1024, 1600, 2000)):
     return ', '.join(f'{P}img/{n}-{s}.webp {s}w' for s in szer if os.path.exists(f'img/{n}-{s}.webp'))
 
+def pic(P, n, sizes, w, h, alt, cls='', extra=''):
+    c = f' class="{cls}"' if cls else ''
+    return (f'<picture><source media="(max-width:760px)" srcset="{srcset(P, n + "-m", (800, 1280))}" sizes="100vw">'
+            f'<img{c} src="{P}img/{n}-1280.webp" srcset="{srcset(P, n, (800, 1280, 1920, 2560))}" sizes="{sizes}" width="{w}" height="{h}" alt="{alt}"{extra}></picture>')
+
+def preload_pic(P, n, sizes):
+    return (f'<link rel="preload" as="image" type="image/webp" media="(max-width:760px)" imagesrcset="{srcset(P, n + "-m", (800, 1280))}" imagesizes="100vw" fetchpriority="high">' + chr(10) +
+            f'<link rel="preload" as="image" type="image/webp" media="(min-width:761px)" imagesrcset="{srcset(P, n, (800, 1280, 1920, 2560))}" imagesizes="{sizes}" fetchpriority="high">' + chr(10))
+
 # ---------- logo ----------
 SPRITE = '''<svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -141,7 +150,7 @@ def stopka(P):
 FIRMA = {
     '@type': 'GeneralContractor', '@id': DOM_URL + '#firma', 'name': 'TECHBET',
     'legalName': 'TECHBET Spółka z ograniczoną odpowiedzialnością', 'url': DOM_URL,
-    'logo': DOM_URL + 'img/logo-192.png', 'image': DOM_URL + 'img/hero-1600.webp',
+    'logo': DOM_URL + 'img/logo-192.png', 'image': DOM_URL + 'img/hero-1280.webp',
     'description': 'Firma budowlana z Lublina: konstrukcje żelbetowe, inwestycje budowlane oraz domy do stanu deweloperskiego. Wykonanie, organizacja budowy i dostawy materiałów.',
     'slogan': 'Twoja przyszłość. Nasza odpowiedzialność.',
     'telephone': '+48573132369', 'email': MAIL, 'hasMap': GMAPS_LINK,
@@ -175,7 +184,7 @@ def strona(sciezka, tytul, opis_s, akt, tresc, ld, preload=''):
 <meta property="og:title" content="{e(tytul)}">
 <meta property="og:description" content="{e(opis_s)}">
 <meta property="og:url" content="{DOM_URL}{sciezka}">
-<meta property="og:image" content="{DOM_URL}img/hero-1600.webp">
+<meta property="og:image" content="{DOM_URL}img/hero-1280.webp">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="{P}img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{P}img/favicon-48.png" sizes="48x48" type="image/png">
@@ -275,7 +284,7 @@ def opinie_blok(P, pelny=False):
 # ================= strona glowna =================
 P = ''
 glowna = f'''<section class="hero">
-  <img src="img/hero-1024.webp" srcset="{srcset(P, 'hero', (640, 1024, 1600, 2000, 2800))}" sizes="max(100vw, 150vh)" width="2800" height="1867" alt="Zbrojenie słupów żelbetowych na budowie" fetchpriority="high">
+  {pic(P, 'hero', 'max(100vw, 115vh)', 2560, 2240, 'Szalunki stropu i podpory na budowie TECHBET', extra=' fetchpriority="high"')}
   <div class="srodek">
     <span class="duze-logo">{logo_svg(' role="img"')}</span>
     <h1><span class="sr">TECHBET - firma budowlana z Lublina. </span>Twoja przyszłość. Nasza odpowiedzialność.</h1>
@@ -286,11 +295,11 @@ glowna = f'''<section class="hero">
 
 <section class="drogi" aria-label="Inwestycje i domy">
   <a class="droga d-inw" href="inwestycje/">
-    <img class="bw" src="img/inw-1024.webp" srcset="{srcset(P, 'inw')}" sizes="(max-width:760px) 128vw, 62vw" width="2000" height="1333" loading="lazy" alt="Budynek w budowie z dźwigami wieżowymi">
+    <img class="bw" src="img/inw-1280.webp" srcset="{srcset(P, 'inw', (800, 1280, 1920, 2560))}" sizes="(max-width:760px) 160vw, 62vw" width="2560" height="1440" loading="lazy" alt="Budowa TECHBET z drona: strop żelbetowy i żuraw wieżowy">
     <div class="tresc"><h2>Inwestycje</h2><p>Konstrukcje żelbetowe i budynki - organizacja budowy, wykonawstwo, dostawy materiałów.</p><span class="wiecej">Zobacz inwestycje</span></div>
   </a>
   <a class="droga d-dom" href="domy/">
-    <img class="bw" src="img/d-hero-1024.webp" srcset="{srcset(P, 'd-hero')}" sizes="(max-width:760px) 128vw, 62vw" width="2000" height="1677" loading="lazy" alt="Nowoczesny dom jednorodzinny z drewnianą elewacją">
+    <img class="bw" src="img/d-hero-1280.webp" srcset="{srcset(P, 'd-hero', (800, 1280, 1920, 2560))}" sizes="(max-width:760px) 160vw, 62vw" width="2560" height="1440" loading="lazy" alt="Dom jednorodzinny w budowie TECHBET widziany z drona">
     <div class="tresc"><h2>Domy</h2><p>Domy jednorodzinne do stanu deweloperskiego - z wykonaniem, organizacją prac i materiałami.</p><span class="wiecej">Zobacz domy</span></div>
   </a>
 </section>
@@ -342,12 +351,12 @@ strona('', 'TECHBET Lublin - konstrukcje żelbetowe, inwestycje i domy do stanu 
        'TECHBET, firma budowlana z Lublina: konstrukcje żelbetowe, inwestycje budowlane oraz domy do stanu deweloperskiego. Twoja przyszłość. Nasza odpowiedzialność.',
        '', glowna,
        [dict(FIRMA), {'@type': 'WebSite', '@id': DOM_URL + '#strona', 'url': DOM_URL, 'name': 'TECHBET', 'inLanguage': 'pl-PL', 'publisher': {'@id': DOM_URL + '#firma'}}],
-       preload=f'<link rel="preload" as="image" type="image/webp" imagesrcset="{srcset(P, "hero", (640, 1024, 1600, 2000, 2800))}" imagesizes="max(100vw, 150vh)" fetchpriority="high">\n')
+       preload=preload_pic(P, 'hero', 'max(100vw, 115vh)'))
 
 # ================= inwestycje =================
 P = '../'
 inw = f'''<section class="ph">
-  <img class="bw" src="{P}img/inw-1024.webp" srcset="{srcset(P, 'inw', (640, 1024, 1600, 2000, 2800))}" sizes="max(100vw, 150vh)" width="2800" height="1867" alt="Budynek w budowie z dźwigami wieżowymi" fetchpriority="high">
+  {pic(P, 'inw', 'max(100vw, 178vh)', 2560, 1440, 'Budowa TECHBET z drona: strop żelbetowy i żuraw wieżowy', 'bw', ' fetchpriority="high"')}
   <div class="wrap">
     {okruszki(P, 'Inwestycje')}
     <span class="belka"></span>
@@ -423,11 +432,11 @@ strona('inwestycje/', 'Inwestycje budowlane i konstrukcje żelbetowe Lublin - TE
        [okruszki_ld('inwestycje/', 'Inwestycje'),
         {'@type': 'Service', 'name': 'Inwestycje budowlane i konstrukcje żelbetowe', 'serviceType': 'Generalne wykonawstwo, konstrukcje żelbetowe', 'areaServed': 'Lublin', 'provider': {'@id': DOM_URL + '#firma'}, 'url': DOM_URL + 'inwestycje/'},
         dict(FIRMA)],
-       preload=f'<link rel="preload" as="image" type="image/webp" imagesrcset="{srcset(P, "inw", (640, 1024, 1600, 2000, 2800))}" imagesizes="max(100vw, 150vh)" fetchpriority="high">\n')
+       preload=preload_pic(P, 'inw', 'max(100vw, 178vh)'))
 
 # ================= domy =================
 domy = f'''<section class="ph m">
-  <img class="bw" src="{P}img/d-hero-1024.webp" srcset="{srcset(P, 'd-hero')}" sizes="max(100vw, 120vh)" width="2000" height="1677" alt="Nowoczesny dom jednorodzinny z drewnianą elewacją" fetchpriority="high">
+  {pic(P, 'd-hero', 'max(100vw, 178vh)', 2560, 1440, 'Dom jednorodzinny w budowie TECHBET widziany z drona', 'bw', ' fetchpriority="high"')}
   <div class="wrap">
     {okruszki(P, 'Domy')}
     <span class="belka"></span>
@@ -497,7 +506,7 @@ strona('domy/', 'Domy do stanu deweloperskiego Lublin - TECHBET',
        [okruszki_ld('domy/', 'Domy'),
         {'@type': 'Service', 'name': 'Budowa domów do stanu deweloperskiego', 'serviceType': 'Budowa domów jednorodzinnych', 'areaServed': 'Lublin', 'provider': {'@id': DOM_URL + '#firma'}, 'url': DOM_URL + 'domy/'},
         dict(FIRMA)],
-       preload=f'<link rel="preload" as="image" type="image/webp" imagesrcset="{srcset(P, "d-hero")}" imagesizes="max(100vw, 120vh)" fetchpriority="high">\n')
+       preload=preload_pic(P, 'd-hero', 'max(100vw, 178vh)'))
 
 # ================= o firmie =================
 ofirmie = f'''<section class="ph">

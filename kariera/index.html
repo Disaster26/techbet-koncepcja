@@ -12,7 +12,7 @@
 <meta property="og:title" content="Kariera - praca w firmie budowlanej TECHBET Lublin">
 <meta property="og:description" content="Praca w firmie budowlanej TECHBET z Lublina: aktualne ogłoszenia o pracę na budowie i w biurze. Wyślij CV na biuro@techbet.lublin.pl.">
 <meta property="og:url" content="https://techbet.lublin.pl/kariera/">
-<meta property="og:image" content="https://techbet.lublin.pl/img/hero-1600.webp">
+<meta property="og:image" content="https://techbet.lublin.pl/img/hero-1280.webp">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../img/favicon-48.png" sizes="48x48" type="image/png">
@@ -68,7 +68,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 /* pierwszy ekran: jedno zdjecie, duze logo i haslo */
 .hero{position:relative;min-height:calc(100svh - var(--hh));display:flex;align-items:center;justify-content:center;overflow:hidden;isolation:isolate;text-align:center}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero>img,.hero>picture>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 45% at 50% 50%,rgba(0,0,0,.42) 0%,rgba(0,0,0,0) 100%),linear-gradient(to bottom,rgba(0,0,0,.62) 0%,rgba(0,0,0,.5) 40%,rgba(0,0,0,.72) 68%,rgba(0,0,0,.93) 88%,#000 100%)}
 .hero .srodek{width:var(--wrap);padding:clamp(48px,8vh,96px) 0 clamp(56px,9vh,110px)}
 .hero .duze-logo{display:block;width:min(86vw,980px);margin:0 auto;opacity:.86}
@@ -236,7 +236,7 @@ form .btn{justify-self:start}
 
 /* ===== podstrony ===== */
 .ph{position:relative;min-height:clamp(420px,62vh,720px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
-.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.ph>img,.ph>picture>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .ph::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#000 0%,rgba(0,0,0,.86) 22%,rgba(0,0,0,.5) 60%,rgba(0,0,0,.35) 100%)}
 .ph .wrap{padding:clamp(40px,6vh,72px) 0 clamp(40px,7vh,84px)}
 .ph h1,.pn h1{font-size:clamp(30px,3.6vw,66px);line-height:1.1;font-weight:400;letter-spacing:.07em;text-transform:uppercase;max-width:20em}
@@ -317,8 +317,9 @@ form .btn{justify-self:start}
 }
 @media (max-width:760px){
   .hero{min-height:calc(100svh - var(--hh))}
-  .hero .srodek{padding:40px 0 48px}
-  .hero::before{background:radial-gradient(ellipse 90% 50% at 50% 55%,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 100%),linear-gradient(to bottom,rgba(0,0,0,.66) 0%,rgba(0,0,0,.58) 45%,rgba(0,0,0,.8) 75%,#000 100%)}
+  .hero{align-items:flex-end}
+  .hero .srodek{padding:40px 0 34px}
+  .hero::before{background:linear-gradient(to bottom,rgba(0,0,0,.35) 0%,rgba(0,0,0,.12) 22%,rgba(0,0,0,.45) 42%,rgba(0,0,0,.82) 58%,rgba(0,0,0,.94) 74%,#000 100%)}
   .hero .duze-logo{width:88vw}
   .hero h1{font-size:clamp(17px,5vw,22px);letter-spacing:.1em}
   .hero .pod{font-size:15px}
@@ -394,7 +395,7 @@ form .btn{justify-self:start}
    "legalName": "TECHBET Spółka z ograniczoną odpowiedzialnością",
    "url": "https://techbet.lublin.pl/",
    "logo": "https://techbet.lublin.pl/img/logo-192.png",
-   "image": "https://techbet.lublin.pl/img/hero-1600.webp",
+   "image": "https://techbet.lublin.pl/img/hero-1280.webp",
    "description": "Firma budowlana z Lublina: konstrukcje żelbetowe, inwestycje budowlane oraz domy do stanu deweloperskiego. Wykonanie, organizacja budowy i dostawy materiałów.",
    "slogan": "Twoja przyszłość. Nasza odpowiedzialność.",
    "telephone": "+48573132369",
