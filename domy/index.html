@@ -151,6 +151,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .mini .mn::after{transform:translate(-70%,-50%) rotate(45deg)}
 .mini .mp::after{transform:translate(-30%,-50%) rotate(-135deg)}
 .mini button:disabled{opacity:.25;cursor:default}
+.mini.jedno .licz,.mini.jedno .mp,.mini.jedno .mn{display:none}
 
 /* budowalismy dla */
 .loga{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--linia);border:1px solid var(--linia)}
@@ -489,7 +490,7 @@ form .btn{justify-self:start}
     </div>
     <div class="siatka">
   <article class="karta">
-    <div class="mini">
+    <div class="mini jedno">
       <div class="tor"><button class="foto" data-big="../img/rd1-1600.webp" data-opis="Dom jednorodzinny - dom jednorodzinny w budowie widziany z drona" aria-label="Powiększ: Dom jednorodzinny - dom jednorodzinny w budowie widziany z drona"><img class="bw" src="../img/rd1-720.webp" srcset="../img/rd1-720.webp 720w, ../img/rd1-1600.webp 1600w" sizes="(max-width:760px) 92vw, (max-width:1140px) 46vw, 30vw" width="720" height="405" loading="lazy" alt="Dom jednorodzinny - dom jednorodzinny w budowie widziany z drona"></button></div>
       <span class="licz">1 / 1</span><button class="mp" aria-label="Poprzednie zdjęcie"></button><button class="mn" aria-label="Następne zdjęcie"></button>
     </div>

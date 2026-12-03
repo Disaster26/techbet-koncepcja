@@ -128,6 +128,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .mini .mn::after{transform:translate(-70%,-50%) rotate(45deg)}
 .mini .mp::after{transform:translate(-30%,-50%) rotate(-135deg)}
 .mini button:disabled{opacity:.25;cursor:default}
+.mini.jedno .licz,.mini.jedno .mp,.mini.jedno .mn{display:none}
 
 /* budowalismy dla */
 .loga{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--linia);border:1px solid var(--linia)}

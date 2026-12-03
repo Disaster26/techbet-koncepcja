@@ -68,7 +68,7 @@ def karty_proste(P, lista):
 def karty(P, lista):
     o = '<div class="siatka">\n'
     for typ, zakres, zdj in lista:
-        o += '  <article class="karta">\n    <div class="mini">\n      <div class="tor">'
+        o += '  <article class="karta">\n    <div class="mini' + (' jedno' if len(zdj) == 1 else '') + '">\n      <div class="tor">'
         for k in zdj:
             o += foto(P, k, f'{typ} - {opis(k).lower()}')
         o += (f'</div>\n      <span class="licz">1 / {len(zdj)}</span>'
